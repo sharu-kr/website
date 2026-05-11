@@ -1,10 +1,525 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Website</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharu Creative Agency</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Manrope',sans-serif;
+      background:#f3f3f3;
+      color:#111;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:30px 0;
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:800;
+    }
+
+    .menu{
+      display:flex;
+      gap:40px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#111;
+      font-size:15px;
+      font-weight:600;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      gap:40px;
+      align-items:center;
+      padding:60px 0;
+    }
+
+    .hero h1{
+      font-size:110px;
+      line-height:0.95;
+      font-weight:700;
+      letter-spacing:-5px;
+    }
+
+    .hero p{
+      margin-top:30px;
+      max-width:500px;
+      color:#555;
+      font-size:18px;
+      line-height:1.7;
+    }
+
+    .hero-img img{
+      width:100%;
+      border-radius:24px;
+      object-fit:cover;
+      height:550px;
+    }
+
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-top:40px;
+    }
+
+    .tag{
+      padding:12px 24px;
+      background:#fff;
+      border-radius:50px;
+      font-size:14px;
+      font-weight:600;
+      border:1px solid #e4e4e4;
+    }
+
+    .section{
+      padding:120px 0;
+    }
+
+    .section-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      margin-bottom:60px;
+      gap:20px;
+    }
+
+    .section-top h2{
+      font-size:60px;
+      line-height:1;
+      letter-spacing:-3px;
+    }
+
+    .section-top p{
+      max-width:400px;
+      color:#666;
+      line-height:1.8;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:24px;
+      padding:35px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card.black{
+      background:#111;
+      color:#fff;
+    }
+
+    .card h3{
+      font-size:28px;
+      margin-bottom:20px;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:inherit;
+      opacity:0.8;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+      margin-top:80px;
+    }
+
+    .stat-box{
+      background:#fff;
+      padding:40px;
+      border-radius:24px;
+      text-align:center;
+    }
+
+    .stat-box h2{
+      font-size:60px;
+      margin-bottom:10px;
+    }
+
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .portfolio-item{
+      overflow:hidden;
+      border-radius:24px;
+      position:relative;
+    }
+
+    .portfolio-item img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      transition:0.4s;
+    }
+
+    .portfolio-item:hover img{
+      transform:scale(1.08);
+    }
+
+    .overlay{
+      position:absolute;
+      bottom:0;
+      left:0;
+      width:100%;
+      padding:25px;
+      background:linear-gradient(transparent,rgba(0,0,0,0.8));
+      color:#fff;
+    }
+
+    .testimonial{
+      background:#fff;
+      padding:60px;
+      border-radius:30px;
+      text-align:center;
+    }
+
+    .testimonial p{
+      font-size:24px;
+      line-height:1.8;
+      max-width:850px;
+      margin:auto;
+      color:#333;
+    }
+
+    .client{
+      margin-top:40px;
+      font-weight:700;
+    }
+
+    footer{
+      background:#111;
+      color:#fff;
+      padding:100px 0 40px;
+      margin-top:100px;
+    }
+
+    .footer-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:80px;
+      gap:30px;
+    }
+
+    .footer-top h2{
+      font-size:70px;
+      line-height:1;
+      letter-spacing:-4px;
+    }
+
+    .btn{
+      padding:18px 35px;
+      border-radius:60px;
+      background:#fff;
+      color:#111;
+      text-decoration:none;
+      font-weight:700;
+      display:inline-block;
+    }
+
+    .footer-bottom{
+      display:flex;
+      justify-content:space-between;
+      border-top:1px solid rgba(255,255,255,0.1);
+      padding-top:30px;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .footer-bottom p{
+      color:#aaa;
+    }
+
+    @media(max-width:991px){
+
+      .hero{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:70px;
+      }
+
+      .services,
+      .portfolio-grid,
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .section-top,
+      .footer-top{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .section-top h2,
+      .footer-top h2{
+        font-size:45px;
+      }
+
+      .menu{
+        display:none;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero h1{
+        font-size:52px;
+        letter-spacing:-2px;
+      }
+
+      .section{
+        padding:80px 0;
+      }
+
+      .card,
+      .testimonial,
+      .stat-box{
+        padding:30px;
+      }
+
+      .testimonial p{
+        font-size:18px;
+      }
+
+      .footer-top h2{
+        font-size:42px;
+      }
+    }
+  </style>
 </head>
-<body style="font-family:Arial;text-align:center;padding-top:100px;">
-  <h1>Welcome to My Website</h1>
-  <p>Created for free using GitHub Pages</p>
+<body>
+
+  <div class="container">
+
+    <nav>
+      <div class="logo">Sharu.</div>
+
+      <div class="menu">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+
+      <div>
+        <h1>
+          Developing<br>
+          Branding<br>
+          Marketing
+        </h1>
+
+        <p>
+          We create modern digital experiences through strategic branding, stunning websites and performance marketing.
+        </p>
+
+        <div class="tag-row">
+          <div class="tag">Website Development</div>
+          <div class="tag">Branding</div>
+          <div class="tag">Social Media</div>
+          <div class="tag">SEO</div>
+          <div class="tag">Meta Ads</div>
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="Agency">
+      </div>
+
+    </section>
+
+
+    <section class="section" id="services">
+
+      <div class="section-top">
+        <h2>What We Do</h2>
+
+        <p>
+          We help brands grow online with creative design, high-converting websites and powerful marketing strategies.
+        </p>
+      </div>
+
+      <div class="services">
+
+        <div class="card">
+          <h3>Website Development</h3>
+          <p>
+            Responsive websites designed to elevate your business and generate leads.
+          </p>
+        </div>
+
+        <div class="card black">
+          <h3>Brand Identity</h3>
+          <p>
+            Premium branding solutions that create memorable and professional impressions.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Digital Marketing</h3>
+          <p>
+            Meta Ads, SEO and social media strategies focused on performance and growth.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat-box">
+          <h2>320+</h2>
+          <p>Projects Completed</p>
+        </div>
+
+        <div class="stat-box">
+          <h2>120+</h2>
+          <p>Happy Clients</p>
+        </div>
+
+        <div class="stat-box">
+          <h2>5+</h2>
+          <p>Years Experience</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="section" id="work">
+
+      <div class="section-top">
+        <h2>Selected Works</h2>
+
+        <p>
+          Explore our latest creative projects and digital experiences.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="overlay">
+            <h3>Business Website</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="overlay">
+            <h3>Marketing Campaign</h3>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="overlay">
+            <h3>Creative Branding</h3>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="section" id="about">
+
+      <div class="testimonial">
+
+        <p>
+          “Our mission is to build clean, modern and impactful digital experiences that help brands stand out in a competitive world.”
+        </p>
+
+        <div class="client">
+          — Sharu Creative Agency
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <footer id="contact">
+
+    <div class="container">
+
+      <div class="footer-top">
+        <h2>
+          Let’s Connect<br>
+          There
+        </h2>
+
+        <a href="#" class="btn">Book a Call</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Sharu Creative Agency</p>
+
+        <p>
+          Instagram · LinkedIn · Behance
+        </p>
+      </div>
+
+    </div>
+
+  </footer>
+
 </body>
 </html>
